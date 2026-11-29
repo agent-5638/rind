@@ -6,12 +6,12 @@ p = Popen(argv[1:], shell=False,stdin=DEVNULL, stdout=PIPE, stderr=PIPE, close_f
 
 from re import sub,A
 from string import printable
-printable=sub("\s","",printable)
+printable=sub(r"\s","",printable)
 
 def prepare_appname(thing):
-    thing=sub('[,]\s+[\']',",'",thing.strip())
-    thing=sub('[\']\s+[,]',"',",thing.strip())
-    thing=sub('\s+',' ',thing.strip())
+    thing=sub(r"[,]\s+[']",",'",thing.strip())
+    thing=sub(r"[']\s+[,]","',",thing.strip())
+    thing=sub(r'\s+',' ',thing.strip())
     thing="','".join(thing.split(" "))
     return "".join(i for i in filter(lambda x: x in printable,thing))
     
